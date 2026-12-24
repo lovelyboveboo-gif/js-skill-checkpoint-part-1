@@ -59,12 +59,33 @@ const products = [
 const promotionCode = "";
 // เริ่มเขียนโค้ดตรงนี้
 
-// 1. ให้เขียนฟังก์ชันชื่อ calculateTotalPrice ที่รับ products และ promotionCode เป็น Argument
+// 1. สร้าง function ก่อน ชื่อ calculateTotalPrice โจทย์บอกให้รับ 2 ตัว ก็ใส่ไป 2 ตัว✅
+function calculateTotalPrice(products, promotionCode) {
+  // 2. ทำตัวแปรไว้เก็บราคารวม เริ่มที่ 0 เพราะยังไม่ได้บวกอะไรเลย✅
+  // ต้องใช้ let นะ ถ้าใช้ const แล้วมันเปลี่ยนค่าไม่ได้
+  let totalPrice = 0;
 
+  // 3. วนดูของทีละอัน เอาราคาคูณจำนวน แล้วบวกเพิ่มเข้าไปเรื่อย ๆ✅
+  // += คือเอาของเดิมมาบวกเพิ่ม
+  // ลองคิดเอง (10*2)= 20 + (5*3)= 15 + (10*5)= 50 = 85 ตรงกับโจทย์แล้ว เย้
+  for (let i = 0; i < products.length; i++) {
+    totalPrice += products[i].price * products[i].quantity;
+  }
 
-// 2. งงคั้บ
+  // 4. เช็กว่าใส่โค้ดอะไรมา✅
+  if (promotionCode === "SALE20") {
+    // ลด 20% ก็คือเหลือจ่าย 80% เลยคูณ 0.8 (ตอนแรกนึกว่าต้องคูณ 0.2)
+    return totalPrice * 0.8;
+  } else if (promotionCode === "SALE50") {
+    // ลด 50% ก็คือจ่ายครึ่งเดียว
+    return totalPrice * 0.5;
+  } else {
+    // ไม่มีโค้ดก็จ่ายเต็มไป
+    return totalPrice;
+  }
+}
 
-
-// 3.
-// 4.
-// 5.
+// 5. ลองเรียกดูว่าได้ตรงกับโจทย์ไหม✅ ตรงหมดเลย
+console.log(calculateTotalPrice(products, promotionCode)); // 85
+console.log(calculateTotalPrice(products, "SALE20")); // 68
+console.log(calculateTotalPrice(products, "SALE50")); // 42.5
